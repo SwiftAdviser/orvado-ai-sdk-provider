@@ -1,0 +1,71 @@
+{
+  "name": "orvado-ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK provider for Orvado (https://orvado.dev) — unified access to GPT-6, Claude 5.5, Gemini 4, GPT Image 2.6, Nano Banana 3, and async video generation.",
+  "keywords": [
+    "ai",
+    "ai-sdk",
+    "vercel-ai-sdk",
+    "orvado",
+    "openai-compatible",
+    "llm",
+    "gpt-6",
+    "claude-5.5",
+    "gemini-4",
+    "video-generation"
+  ],
+  "homepage": "https://orvado.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SwiftAdviser/orvado-ai-sdk-provider.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "@ai-sdk/provider": "^4.0.43",
+    "@ai-sdk/provider-utils": "^5.0.99"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.76 || ^4.1.8"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
