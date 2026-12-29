@@ -88,6 +88,28 @@ describe('orvado-ai-sdk-provider', () => {
     });
   });
 
+  it('sends imageUrl as a first_frame content item', async () => {
+    let sent: Record<string, unknown> = {};
+    const mockFetch = (async (_url: unknown, init?: RequestInit) => {
+      sent = JSON.parse(String(init?.body));
+      return new Response(JSON.stringify({ id: 'at_i2v', status: 'queued' }), { status: 200 });
+    }) as typeof fetch;
+
+    await generateOrvadoVideo({
+      apiKey: 'sk-test-key',
+      model: 'seedance-2.6',
+      prompt: 'Slow push-in',
+      imageUrl: 'https://example.com/first.png',
+      wait: false,
+      fetch: mockFetch,
+    });
+
+    expect(sent.content).toEqual([
+      { type: 'image_url', image_url: { url: 'https://example.com/first.png' }, role: 'first_frame' },
+    ]);
+    expect(sent).not.toHaveProperty('image_url');
+  });
+
   it('polls until completion through provider.generateVideo()', async () => {
     let pollCount = 0;
     const mockFetch = asFetch(async (input, init) => {

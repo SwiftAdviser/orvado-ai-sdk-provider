@@ -288,7 +288,11 @@ export async function generateOrvadoVideo(
     body.resolution = options.resolution;
   }
   if (options.imageUrl !== undefined) {
-    body.image_url = options.imageUrl;
+    const extra = Array.isArray(body.content) ? body.content : [];
+    body.content = [
+      ...extra,
+      { type: 'image_url', image_url: { url: options.imageUrl }, role: 'first_frame' },
+    ];
   }
 
   const headers: Record<string, string> = {
